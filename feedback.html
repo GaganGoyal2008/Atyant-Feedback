@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atyant - Feedback</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Updated Custom CSS Link (Ab feedback.css ko link karega) -->
+    <link rel="stylesheet" href="feedback.css">
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 text-white">
+
+    <!-- Clean, Center-Aligned Feedback Form -->
+    <div class="atyant-card w-full max-w-lg rounded-2xl shadow-2xl p-8 relative overflow-hidden">
+        
+        <!-- Header / Logo Area -->
+        <div class="text-center mb-8">
+            <div class="flex items-center justify-center mb-4">
+                 <!-- Atyant Logo Text -->
+                 <span class="text-3xl font-extrabold tracking-wide">अत्य<span class="text-purple-400">anT</span></span>
+            </div>
+            <h2 class="text-2xl font-bold mb-2">Share your experience</h2>
+            <p class="text-purple-300 text-sm">Help us build the best career clarity engine.</p>
+        </div>
+
+        <form id="feedbackForm" class="space-y-5">
+            <!-- Name Field -->
+            <div>
+                <label class="block text-sm font-medium text-purple-200 mb-1">Full Name</label>
+                <input type="text" id="name" required class="atyant-input w-full px-4 py-3 rounded-xl transition duration-200" placeholder="Enter your name">
+            </div>
+
+            <!-- Category Dropdown -->
+            <div>
+                <label class="block text-sm font-medium text-purple-200 mb-1">Feedback Type</label>
+                <select id="category" required class="atyant-input w-full px-4 py-3 rounded-xl transition duration-200 appearance-none">
+                    <option value="" disabled selected>Select a category</option>
+                    <option value="clarity">About Career Clarity Results</option>
+                    <option value="mentor">Mentor/Session Feedback</option>
+                    <option value="bug">Platform Bug/Issue</option>
+                    <option value="general">General Suggestion</option>
+                </select>
+            </div>
+
+            <!-- Message Area -->
+            <div>
+                <label class="block text-sm font-medium text-purple-200 mb-1">Your Message</label>
+                <textarea id="message" rows="4" required class="atyant-input w-full px-4 py-3 rounded-xl transition duration-200 placeholder-purple-400/50" placeholder="Tell us what you think..."></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="atyant-btn w-full text-white font-semibold py-3.5 px-6 rounded-xl transition duration-300 mt-2 shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                Send Feedback
+            </button>
+        </form>
+        
+        <!-- Success Message -->
+        <div id="successMessage" class="hidden mt-6 p-4 bg-purple-900/40 border border-purple-500/50 text-purple-200 rounded-xl text-center text-sm font-medium backdrop-blur-sm">
+            Thanks for helping us improve! ✨
+        </div>
+    </div>
+
+    <script>
+        // Simple submission logic
+        document.getElementById('feedbackForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            document.getElementById('successMessage').classList.remove('hidden');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

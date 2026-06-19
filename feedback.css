@@ -1,0 +1,49 @@
+/* Atyant Public Website Theme */
+body {
+    background-color: #110A21; /* Very dark purple/black background */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+.atyant-card {
+    background-color: #1A1132; /* Lighter purple for the card */
+    border: 1px solid #2D1D4A;
+}
+.atyant-input {
+    background-color: #110A21;
+    border: 1px solid #2D1D4A;
+    color: #FFFFFF;
+}
+.atyant-input:focus {
+    border-color: #8B5CF6; /* Purple glow */
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+}
+.atyant-btn {
+    background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+}
+.atyant-btn:hover {
+    background: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%);
+}
+
+/* Autofill Background Fix (Stops it from turning white) */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+    -webkit-text-fill-color: white; /* Keeps text white */
+    -webkit-box-shadow: 0 0 0px 1000px #110A21 inset; /* Forces dark background */
+    border: 1px solid #2D1D4A !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Adds purple glow even when autofilled */
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill:focus {
+    border-color: #8B5CF6 !important;
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2) !important, 0 0 0px 1000px #110A21 inset;
+}
